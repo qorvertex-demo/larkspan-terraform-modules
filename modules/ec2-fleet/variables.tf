@@ -16,6 +16,12 @@ variable "desired" {
   default = 2
 }
 
+variable "min_size" {
+  description = "Null keeps the fleet at its desired size."
+  type        = number
+  default     = null
+}
+
 variable "user_data" {
   type    = string
   default = null

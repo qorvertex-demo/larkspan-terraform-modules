@@ -17,6 +17,11 @@ variable "storage_gb" {
   default = 50
 }
 
+variable "backup_retention_days" {
+  type    = number
+  default = 7
+}
+
 variable "vpc_id" {
   type = string
 }

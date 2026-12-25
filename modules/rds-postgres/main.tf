@@ -42,6 +42,7 @@ resource "aws_db_instance" "this" {
   vpc_security_group_ids      = [module.security_group.id]
   manage_master_user_password = true
   username                    = "larkspan_admin"
+  backup_retention_period     = var.backup_retention_days
   skip_final_snapshot         = false
   final_snapshot_identifier   = "${var.identifier}-final"
   tags                        = module.tags.tags

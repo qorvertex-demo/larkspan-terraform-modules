@@ -32,7 +32,7 @@ resource "aws_launch_template" "this" {
 resource "aws_autoscaling_group" "this" {
   name                = var.name
   desired_capacity    = var.desired
-  min_size            = var.desired
+  min_size            = var.min_size != null ? var.min_size : var.desired
   max_size            = var.desired * 2
   vpc_zone_identifier = var.subnet_ids
   launch_template {
