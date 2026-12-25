@@ -4,7 +4,7 @@ variable "identifier" {
 
 variable "engine_version" {
   type    = string
-  default = "14.12"
+  default = "16.4"
 }
 
 variable "instance_class" {
@@ -30,7 +30,7 @@ variable "subnet_ids" {
   type = list(string)
 }
 
-variable "allowed_cidrs" {
+variable "ingress_cidrs" {
   description = "Who may connect on 5432."
   type        = list(string)
 }

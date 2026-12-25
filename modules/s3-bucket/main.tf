@@ -24,9 +24,19 @@ resource "aws_s3_bucket" "this" {
   tags   = module.tags.tags
 }
 
-resource "aws_s3_bucket_acl" "this" {
+# ACLs are off: the bucket owner owns every object (AWS's default since 2023).
+resource "aws_s3_bucket_ownership_controls" "this" {
   bucket = aws_s3_bucket.this.id
-  acl    = var.acl
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "this" {
+  bucket = aws_s3_bucket.this.id
+  versioning_configuration {
+    status = var.versioning ? "Enabled" : "Suspended"
+  }
 }
 
 resource "aws_s3_bucket_server_side_encryption_configuration" "this" {

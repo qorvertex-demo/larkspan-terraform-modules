@@ -3,10 +3,10 @@ variable "name" {
   type        = string
 }
 
-variable "acl" {
-  description = "A canned ACL (private, log-delivery-write)."
-  type        = string
-  default     = "private"
+variable "versioning" {
+  description = "Keep every version of every object."
+  type        = bool
+  default     = true
 }
 
 variable "kms_key_arn" {

@@ -19,7 +19,7 @@ module "security_group" {
   name          = "${var.identifier}-postgres"
   vpc_id        = var.vpc_id
   port          = 5432
-  ingress_cidrs = var.allowed_cidrs
+  ingress_cidrs = var.ingress_cidrs
   environment   = var.environment
   team          = var.team
 }
